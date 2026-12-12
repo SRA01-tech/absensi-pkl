@@ -30,15 +30,24 @@ button:disabled{opacity:.4}
 .cam video,.cam img{width:100%;height:100%;object-fit:cover;display:block}
 .chip{display:inline-block;background:var(--signal);color:#12232E;font-weight:700;padding:6px 12px;border-radius:6px;margin:12px 0 6px}
 #busy{position:fixed;inset:0;background:rgba(18,35,46,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem}
+main.lebar{max-width:720px}
+.kartu{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.kartu.flag{border-left-color:var(--signal)}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.ket{color:#7A5200;font-weight:600;font-size:.92rem;margin:0 0 4px}
+.kartu img{width:100%;margin-top:8px;border-radius:6px;display:block}
+.kartu a{color:var(--brand);font-weight:600}
+button.kecil{width:auto;height:40px;margin:6px 8px 0 0;padding:0 14px;font-size:.95rem}
+input[type=date]{height:44px;width:auto}
 </style>
 </head>
 <body>
 <main>
   <section id="v-login">
     <h1>Absensi PKL</h1>
-    <p class="muted">Masuk dengan NIS dan PIN dari guru pembimbing.</p>
+    <p class="muted">Masuk dengan NIS (siswa) atau ID Guru, beserta PIN.</p>
     <form id="f-login" autocomplete="off">
-      <label for="nis">NIS</label><input id="nis" inputmode="numeric" required>
+      <label for="nis">NIS atau ID Guru</label><input id="nis" inputmode="numeric" required>
       <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" required>
       <button type="submit">Masuk</button>
     </form>
@@ -69,6 +78,17 @@ button:disabled{opacity:.4}
     <button id="flip" class="alt">Ganti kamera depan/belakang</button>
     <button id="cancel" class="ghost">Batal</button>
   </section>
+
+  <section id="v-guru" hidden>
+    <h1 id="g-nama"></h1>
+    <p class="muted" id="g-ring"></p>
+    <label for="g-tgl">Tanggal</label>
+    <input id="g-tgl" type="date">
+    <div id="m-guru" class="msg" hidden></div>
+    <div id="g-list"></div>
+    <button id="g-segar" class="alt">Muat ulang</button>
+    <button id="g-keluar" class="ghost">Keluar</button>
+  </section>
 </main>
 <div id="busy" hidden>Memproses…</div>
 
@@ -95,7 +115,7 @@ const google = { script: { get run() {
 const $ = id => document.getElementById(id);
 let tok, st, stream, watchId = null, pos = null, facing = 'user', jenis = 'Masuk', offset = 0, foto = null, snap = null;
 
-const show = v => ['login', 'home', 'cam'].forEach(x => $('v-' + x).hidden = x !== v);
+const show = v => { ['login', 'home', 'cam', 'guru'].forEach(x => $('v-' + x).hidden = x !== v); document.querySelector('main').classList.toggle('lebar', v === 'guru'); };
 const busy = b => $('busy').hidden = !b;
 function note(id, text, kind) { const e = $('m-' + id); e.textContent = text || ''; e.className = 'msg ' + (kind || ''); e.hidden = !text; }
 function dev() {
@@ -112,7 +132,7 @@ $('f-login').onsubmit = e => {
   e.preventDefault(); busy(true); note('login', '');
   google.script.run.withSuccessHandler(r => {
     if (!r.ok) { busy(false); return note('login', r.msg); }
-    tok = r.token; $('pin').value = ''; load();
+    tok = r.token; $('pin').value = ''; r.role === 'guru' ? loadGuru(r.nama) : load();
   }).withFailureHandler(x => fail(x, 'login')).login($('nis').value, $('pin').value, dev());
 };
 
@@ -194,6 +214,61 @@ $('send').onclick = () => {
   }).withFailureHandler(x => fail(x, 'cam'))
     .absen(tok, { jenis: jenis, lat: snap.lat, lng: snap.lng, akurasi: snap.akurasi, tantangan: st.tantangan, foto: foto });
 };
+// ---------- dashboard pembimbing ----------
+let gNama = '', gTgl = '';
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+const gKet = s => (s.masuk && s.masuk.ket) || (s.pulang && s.pulang.ket) || '';
+
+function loadGuru(nama, tgl) {
+  if (nama) gNama = nama;
+  busy(true); note('guru', '');
+  google.script.run.withSuccessHandler(d => {
+    busy(false); gTgl = d.tgl; $('g-tgl').value = d.tgl;
+    $('g-nama').textContent = gNama + (d.koord ? ' (koordinator)' : '');
+    $('g-ring').textContent = 'Hadir ' + d.siswa.filter(s => s.masuk).length + ' dari ' + d.siswa.length + ' siswa';
+    const box = $('g-list'); box.textContent = '';
+    const bobot = s => gKet(s) ? 2 : (s.masuk ? 0 : 1);   // bermasalah, lalu belum absen
+    d.siswa.slice().sort((a, b) => bobot(b) - bobot(a)).forEach(s => box.appendChild(kartu(s)));
+    if (!d.siswa.length) box.textContent = 'Belum ada siswa yang ditugaskan kepada Anda.';
+    show('guru');
+  }).withFailureHandler(x => fail(x, 'guru')).dasbor(tok, tgl || gTgl);
+}
+
+function kartu(s) {
+  const c = el('div', 'kartu' + (gKet(s) ? ' flag' : ''));
+  c.append(el('b', '', s.nama), el('div', 'muted', s.instansi + ' | NIS ' + s.nis));
+  [['masuk', 'Masuk'], ['pulang', 'Pulang']].forEach(([k, lbl]) => {
+    const a = s[k], r = el('div', 'arow');
+    if (!a) { r.append(el('span', '', lbl), el('span', 'muted', 'Belum absen')); return c.append(r); }
+    r.append(el('span', '', lbl + ' ' + a.jam));
+    const aksi = el('span');
+    const f = el('button', 'kecil alt', 'Lihat foto'); f.onclick = () => lihatFoto(a.ref, c, f);
+    const m = el('a', '', 'Peta'); m.href = 'https://www.google.com/maps?q=' + a.lat + ',' + a.lng; m.target = '_blank'; m.rel = 'noopener';
+    aksi.append(m, document.createTextNode('  '), f); r.append(aksi); c.append(r);
+    if (a.ket) c.append(el('div', 'ket', a.ket));
+    if (!s.titik && /TITIK INSTANSI BELUM/.test(a.ket)) {
+      const t = el('button', 'kecil', 'Tetapkan titik instansi dari absen ini');
+      t.onclick = () => {
+        if (!confirm('Tetapkan lokasi absen ini sebagai titik ' + s.instansi + '? Pastikan foto menampilkan papan nama dan peta sudah sesuai.')) return;
+        busy(true);
+        google.script.run.withSuccessHandler(() => loadGuru()).withFailureHandler(x => fail(x, 'guru')).setTitikGuru(tok, a.ref);
+      };
+      c.append(t);
+    }
+  });
+  return c;
+}
+
+function lihatFoto(ref, kartuEl, btn) {
+  btn.disabled = true; btn.textContent = 'Memuat…';
+  google.script.run.withSuccessHandler(u => {
+    const i = el('img'); i.src = u; i.alt = 'Foto absen'; kartuEl.append(i); btn.hidden = true;
+  }).withFailureHandler(x => { btn.disabled = false; btn.textContent = 'Lihat foto'; fail(x, 'guru'); }).fotoData(tok, ref);
+}
+$('g-tgl').onchange = e => { if (e.target.value) loadGuru(null, e.target.value); };
+$('g-segar').onclick = () => loadGuru();
+$('g-keluar').onclick = () => { tok = null; show('login'); };
+
 $('b-masuk').onclick = () => openCam('Masuk');
 $('b-pulang').onclick = () => openCam('Pulang');
 $('b-keluar').onclick = () => { tok = null; show('login'); };
