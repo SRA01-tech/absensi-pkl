@@ -30,15 +30,36 @@ button:disabled{opacity:.4}
 .cam video,.cam img{width:100%;height:100%;object-fit:cover;display:block}
 .chip{display:inline-block;background:var(--signal);color:#12232E;font-weight:700;padding:6px 12px;border-radius:6px;margin:12px 0 6px}
 #busy{position:fixed;inset:0;background:rgba(18,35,46,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem}
-main.lebar{max-width:720px}
-.kartu{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
-.kartu.flag{border-left-color:var(--signal)}
+main.lebar{max-width:960px}
+.g-atas{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.g-menu{display:flex;gap:2px}
+button.teks{width:auto;height:40px;margin:0;padding:0 10px;background:none;color:var(--brand);font-weight:600}
+.g-tgl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.g-tgl button{margin:0}
+input[type=date]{width:auto;height:44px}
+.g-saring{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button.saring{width:auto;height:40px;margin:0;padding:0 14px;background:#fff;color:var(--ink);border:2px solid var(--line);font-size:.95rem}
+button.saring[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=search]{height:48px;margin-bottom:14px}
+#g-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:start}
+.kartu{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:8px;padding:12px 14px}
+.kartu.cek{border-left-color:var(--bad)}
+.kartu.hadir{border-left-color:var(--ok)}
+.k-atas{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
 .arow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
-.ket{color:#7A5200;font-weight:600;font-size:.92rem;margin:0 0 4px}
-.kartu img{width:100%;margin-top:8px;border-radius:6px;display:block}
-.kartu a{color:var(--brand);font-weight:600}
-button.kecil{width:auto;height:40px;margin:6px 8px 0 0;padding:0 14px;font-size:.95rem}
-input[type=date]{height:44px;width:auto}
+button.kecil{width:auto;height:40px;margin:0;padding:0 14px;font-size:.95rem}
+.lencana{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;border:1px solid;white-space:nowrap}
+.lencana.ok{color:var(--ok);border-color:var(--ok);background:#EAF5EE}
+.lencana.cek{color:var(--bad);border-color:var(--bad);background:#FBECEA}
+.lencana.warn{color:#7A5200;border-color:var(--signal);background:#FFF6D6}
+.lencana.sepi{color:var(--muted);border-color:var(--line);background:#fff}
+.ket{color:var(--bad);font-weight:600;font-size:.9rem;padding:0 0 4px}
+dialog{border:0;border-radius:10px;padding:16px;width:min(94vw,520px);color:var(--ink)}
+dialog::backdrop{background:rgba(18,35,46,.7)}
+.lb-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#lb-img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#000;border-radius:6px;margin:10px 0}
+#lb-aksi button{margin:8px 0 0;height:48px}
+#lb a{color:var(--brand);font-weight:600}
 </style>
 </head>
 <body>
@@ -80,16 +101,30 @@ input[type=date]{height:44px;width:auto}
   </section>
 
   <section id="v-guru" hidden>
-    <h1 id="g-nama"></h1>
-    <p class="muted" id="g-ring"></p>
-    <label for="g-tgl">Tanggal</label>
-    <input id="g-tgl" type="date">
+    <div class="g-atas">
+      <div><h1 id="g-nama"></h1><p class="muted" id="g-peran"></p></div>
+      <div class="g-menu"><button id="g-segar" class="teks">Muat ulang</button><button id="g-keluar" class="teks">Keluar</button></div>
+    </div>
+    <div class="g-tgl">
+      <button id="g-prev" class="alt kecil" aria-label="Hari sebelumnya">&#8249;</button>
+      <input id="g-tgl" type="date" aria-label="Tanggal">
+      <button id="g-next" class="alt kecil" aria-label="Hari berikutnya">&#8250;</button>
+      <button id="g-hari" class="alt kecil">Hari ini</button>
+    </div>
+    <div class="g-saring" id="g-saring" role="group" aria-label="Saring siswa"></div>
+    <input id="g-cari" type="search" placeholder="Cari nama siswa atau instansi" aria-label="Cari siswa" autocomplete="off">
     <div id="m-guru" class="msg" hidden></div>
     <div id="g-list"></div>
-    <button id="g-segar" class="alt">Muat ulang</button>
-    <button id="g-keluar" class="ghost">Keluar</button>
   </section>
 </main>
+
+<dialog id="lb">
+  <div class="lb-kepala"><div><b id="lb-judul"></b><div class="muted" id="lb-info"></div></div><button id="lb-tutup" class="kecil alt">Tutup</button></div>
+  <p class="muted" id="lb-muat">Memuat foto…</p>
+  <img id="lb-img" alt="Foto absen" hidden>
+  <a id="lb-peta" href="#" target="_blank" rel="noopener">Buka lokasi di Google Maps</a>
+  <div id="lb-aksi"></div>
+</dialog>
 <div id="busy" hidden>Memproses…</div>
 
 <script>
@@ -215,59 +250,98 @@ $('send').onclick = () => {
     .absen(tok, { jenis: jenis, lat: snap.lat, lng: snap.lng, akurasi: snap.akurasi, tantangan: st.tantangan, foto: foto });
 };
 // ---------- dashboard pembimbing ----------
-let gNama = '', gTgl = '';
+let gNama = '', gTgl = '', gData = null, gFilter = 'semua', gCari = '', lbRef = null;
+const fotoCache = {};
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-const gKet = s => (s.masuk && s.masuk.ket) || (s.pulang && s.pulang.ket) || '';
+
+const BIASA = ['Terlambat', 'Pulang lebih awal'];
+const TITIK = 'TITIK INSTANSI BELUM DITETAPKAN';
+const kets = a => a && a.ket ? a.ket.split('; ').filter(Boolean) : [];
+const rapi = k => k === TITIK ? 'Titik instansi belum ditetapkan' : k;
+const cek = s => [s.masuk, s.pulang].some(a => kets(a).some(k => !BIASA.includes(k)));
+const keadaan = s => cek(s) ? 'cek' : (s.masuk ? 'hadir' : 'belum');
+const lolos = { semua: () => true, cek: cek, belum: s => !s.masuk, sudah: s => !!s.masuk };
 
 function loadGuru(nama, tgl) {
-  if (nama) gNama = nama;
+  if (nama) { gNama = nama; gFilter = 'semua'; gCari = ''; $('g-cari').value = ''; }
   busy(true); note('guru', '');
   google.script.run.withSuccessHandler(d => {
-    busy(false); gTgl = d.tgl; $('g-tgl').value = d.tgl;
-    $('g-nama').textContent = gNama + (d.koord ? ' (koordinator)' : '');
-    $('g-ring').textContent = 'Hadir ' + d.siswa.filter(s => s.masuk).length + ' dari ' + d.siswa.length + ' siswa';
-    const box = $('g-list'); box.textContent = '';
-    const bobot = s => gKet(s) ? 2 : (s.masuk ? 0 : 1);   // bermasalah, lalu belum absen
-    d.siswa.slice().sort((a, b) => bobot(b) - bobot(a)).forEach(s => box.appendChild(kartu(s)));
-    if (!d.siswa.length) box.textContent = 'Belum ada siswa yang ditugaskan kepada Anda.';
-    show('guru');
+    busy(false); gData = d; gTgl = d.tgl; $('g-tgl').value = d.tgl;
+    $('g-nama').textContent = gNama; $('g-peran').textContent = d.koord ? 'Koordinator PKL' : 'Pembimbing PKL';
+    gambar(); show('guru');
   }).withFailureHandler(x => fail(x, 'guru')).dasbor(tok, tgl || gTgl);
 }
 
+function gambar() {
+  const q = gCari.trim().toLowerCase();
+  const hit = gData.siswa.filter(s => !q || (s.nama + ' ' + s.instansi + ' ' + s.nis).toLowerCase().includes(q));
+  const bar = $('g-saring'); bar.textContent = '';
+  [['semua', 'Semua'], ['cek', 'Perlu diperiksa'], ['belum', 'Belum absen'], ['sudah', 'Sudah absen']].forEach(([k, l]) => {
+    const b = el('button', 'saring', l + ' ' + hit.filter(lolos[k]).length);
+    b.setAttribute('aria-pressed', gFilter === k); b.onclick = () => { gFilter = k; gambar(); };
+    bar.append(b);
+  });
+  const urut = s => cek(s) ? 0 : (s.masuk ? 2 : 1);   // perlu diperiksa, belum absen, lalu yang normal
+  const tampil = hit.filter(lolos[gFilter]).sort((a, b) => urut(a) - urut(b) || String(a.nama).localeCompare(String(b.nama), 'id'));
+  const box = $('g-list'); box.textContent = '';
+  if (!tampil.length) box.append(el('p', 'muted', gData.siswa.length ? 'Tidak ada siswa yang cocok.' : 'Belum ada siswa yang ditugaskan kepada Anda.'));
+  tampil.forEach(s => box.append(kartu(s)));
+}
+
 function kartu(s) {
-  const c = el('div', 'kartu' + (gKet(s) ? ' flag' : ''));
-  c.append(el('b', '', s.nama), el('div', 'muted', s.instansi + ' | NIS ' + s.nis));
-  [['masuk', 'Masuk'], ['pulang', 'Pulang']].forEach(([k, lbl]) => {
-    const a = s[k], r = el('div', 'arow');
-    if (!a) { r.append(el('span', '', lbl), el('span', 'muted', 'Belum absen')); return c.append(r); }
-    r.append(el('span', '', lbl + ' ' + a.jam));
-    const aksi = el('span');
-    const f = el('button', 'kecil alt', 'Lihat foto'); f.onclick = () => lihatFoto(a.ref, c, f);
-    const m = el('a', '', 'Peta'); m.href = 'https://www.google.com/maps?q=' + a.lat + ',' + a.lng; m.target = '_blank'; m.rel = 'noopener';
-    aksi.append(m, document.createTextNode('  '), f); r.append(aksi); c.append(r);
-    if (a.ket) c.append(el('div', 'ket', a.ket));
-    if (!s.titik && /TITIK INSTANSI BELUM/.test(a.ket)) {
-      const t = el('button', 'kecil', 'Tetapkan titik instansi dari absen ini');
-      t.onclick = () => {
-        if (!confirm('Tetapkan lokasi absen ini sebagai titik ' + s.instansi + '? Pastikan foto menampilkan papan nama dan peta sudah sesuai.')) return;
-        busy(true);
-        google.script.run.withSuccessHandler(() => loadGuru()).withFailureHandler(x => fail(x, 'guru')).setTitikGuru(tok, a.ref);
-      };
-      c.append(t);
-    }
+  const k = keadaan(s), c = el('div', 'kartu ' + k), atas = el('div', 'k-atas'), judul = el('div');
+  judul.append(el('b', '', s.nama), el('div', 'muted', s.instansi));
+  atas.append(judul, el('span', 'lencana ' + { cek: 'cek', hadir: 'ok', belum: 'sepi' }[k], { cek: 'Perlu diperiksa', hadir: 'Sudah absen', belum: 'Belum absen' }[k]));
+  c.append(atas);
+  [['masuk', 'Masuk'], ['pulang', 'Pulang']].forEach(([j, l]) => {
+    const a = s[j], r = el('div', 'arow');
+    if (!a) { r.append(el('span', 'muted', l), el('span', 'muted', 'Belum absen')); return c.append(r); }
+    const kiri = el('span', '', l + ' ' + a.jam);
+    kets(a).filter(x => BIASA.includes(x)).forEach(x => kiri.append(' ', el('span', 'lencana warn', x)));
+    const f = el('button', 'kecil alt', 'Foto'); f.onclick = () => buka(s, j, a);
+    r.append(kiri, f); c.append(r);
+    kets(a).filter(x => !BIASA.includes(x)).forEach(x => c.append(el('div', 'ket', l + ': ' + rapi(x))));
   });
   return c;
 }
 
-function lihatFoto(ref, kartuEl, btn) {
-  btn.disabled = true; btn.textContent = 'Memuat…';
-  google.script.run.withSuccessHandler(u => {
-    const i = el('img'); i.src = u; i.alt = 'Foto absen'; kartuEl.append(i); btn.hidden = true;
-  }).withFailureHandler(x => { btn.disabled = false; btn.textContent = 'Lihat foto'; fail(x, 'guru'); }).fotoData(tok, ref);
+const lb = $('lb');
+function buka(s, j, a) {
+  lbRef = a.ref;
+  $('lb-judul').textContent = s.nama;
+  $('lb-info').textContent = 'Absen ' + j + ' pukul ' + a.jam + ', ' + s.instansi;
+  $('lb-peta').href = 'https://www.google.com/maps?q=' + a.lat + ',' + a.lng;
+  const img = $('lb-img'), muat = $('lb-muat'), aksi = $('lb-aksi');
+  img.hidden = true; img.removeAttribute('src'); muat.hidden = false; muat.textContent = 'Memuat foto…'; aksi.textContent = '';
+  if (!s.titik && kets(a).includes(TITIK)) {
+    const t = el('button', '', 'Tetapkan titik ' + s.instansi + ' dari absen ini');
+    t.onclick = () => {
+      if (!confirm('Tetapkan lokasi absen ini sebagai titik ' + s.instansi + '? Pastikan foto menampilkan papan nama dan lokasi di peta sudah sesuai.')) return;
+      lb.close(); busy(true);
+      google.script.run.withSuccessHandler(() => loadGuru()).withFailureHandler(x => fail(x, 'guru')).setTitikGuru(tok, a.ref);
+    };
+    aksi.append(t);
+  }
+  lb.showModal ? lb.showModal() : lb.setAttribute('open', '');
+  const pasang = u => { if (lbRef !== a.ref) return; img.src = u; img.hidden = false; muat.hidden = true; };
+  if (fotoCache[a.ref]) return pasang(fotoCache[a.ref]);
+  google.script.run.withSuccessHandler(u => { fotoCache[a.ref] = u; pasang(u); })
+    .withFailureHandler(x => { if (lbRef === a.ref) muat.textContent = (x && x.message) || 'Foto gagal dimuat.'; }).fotoData(tok, a.ref);
 }
+$('lb-tutup').onclick = () => lb.close();
+lb.onclick = e => { if (e.target === lb) lb.close(); };
+
+const geser = n => {
+  const [y, m, d] = gTgl.split('-').map(Number), x = new Date(y, m - 1, d + n);
+  return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+};
+$('g-prev').onclick = () => loadGuru(null, geser(-1));
+$('g-next').onclick = () => loadGuru(null, geser(1));
+$('g-hari').onclick = () => loadGuru(null, 'hari-ini');
 $('g-tgl').onchange = e => { if (e.target.value) loadGuru(null, e.target.value); };
 $('g-segar').onclick = () => loadGuru();
-$('g-keluar').onclick = () => { tok = null; show('login'); };
+$('g-cari').oninput = e => { gCari = e.target.value; if (gData) gambar(); };
+$('g-keluar').onclick = () => { tok = null; gData = null; for (const k in fotoCache) delete fotoCache[k]; show('login'); };
 
 $('b-masuk').onclick = () => openCam('Masuk');
 $('b-pulang').onclick = () => openCam('Pulang');
