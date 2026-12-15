@@ -120,7 +120,7 @@ const Dash = (() => {
   window.addEventListener('hashchange', () => { if (dibuka) tampil(location.hash.slice(1)); });
 
   function mulai(n, id) {
-    nama = n; idGuru = id; dibuka = true; state.instansi = ''; DashData.segarkan(); rakit(); show('dash');
+    busy(false); nama = n; idGuru = id; dibuka = true; state.instansi = ''; DashData.segarkan(); rakit(); show('dash');
     const dari = location.hash.slice(1);
     pergi(siap().some(h => h.id === dari) ? dari : siap()[0].id);
   }
