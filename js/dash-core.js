@@ -12,6 +12,9 @@ const Dash = (() => {
     segarkan: '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',
     keluar: '<path d="M9 21H5V3h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
     tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
+    laporan: '<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    cetak: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 14h12v7H6z"/>',
+    centang: '<path d="M5 12l5 5 9-10"/>', centang2: '<path d="M2 12l5 5 8-10"/><path d="M12 15l2 2 8-10"/>',
     gedung: '<rect x="4" y="3" width="12" height="18" rx="1"/><path d="M16 9h4v12h-4M8 7h4M8 11h4M8 15h4"/>'
   };
   const STATUS = {
@@ -36,6 +39,18 @@ const Dash = (() => {
   const fmt = (t, o) => parse(t).toLocaleDateString('id-ID', Object.assign({ timeZone: 'UTC' }, o));
   const geser = (t, n) => { const x = parse(t); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
   const hariIni = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);   // WIB
+  const hariKe = t => parse(t).getUTCDay();   // 0 = Minggu
+  const seninDari = t => geser(t, -((hariKe(t) + 6) % 7));
+  const geserBulan = (b, n) => new Date(Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1 + n, 1)).toISOString().slice(0, 7);
+  // Minggu ke-N dalam bulan: minggu (Senin-Minggu) dimiliki bulan tempat hari Kamisnya jatuh.
+  function mingguKe(senin) {
+    const k = parse(geser(senin, 3)), pertama = 1 + ((4 - new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), 1)).getUTCDay() + 7) % 7);
+    return { n: (k.getUTCDate() - pertama) / 7 + 1 };
+  }
+  function rentang(senin) {   // "7–13 Desember 2026" atau "28 Desember 2026 – 3 Januari 2027"
+    const b = geser(senin, 6), pa = parse(senin), pb = parse(b), o = { day: 'numeric', month: 'long', year: 'numeric' };
+    return pa.getUTCMonth() === pb.getUTCMonth() && pa.getUTCFullYear() === pb.getUTCFullYear() ? pa.getUTCDate() + '–' + fmt(b, o) : fmt(senin, o) + ' – ' + fmt(b, o);
+  }
   const inisial = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase();
   const pesan = e => { const m = (e && e.message) || ''; return !m || /Failed to fetch|NetworkError|Load failed/i.test(m) ? 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda, lalu coba lagi.' : m; };
 
@@ -130,6 +145,6 @@ const Dash = (() => {
   }
   function keluar() { tok = null; reset(); show('login'); }
 
-  return { config, state, STATUS, ikon, fmt, geser, hariIni, inisial, pesan, selectInstansi, kosong, galat, skeleton, toast,
+  return { config, state, STATUS, ikon, fmt, geser, hariIni, hariKe, seninDari, geserBulan, mingguKe, rentang, inisial, pesan, selectInstansi, kosong, galat, skeleton, toast,
            sheet, daftar, mulai, reset, keluar, pengguna: () => ({ nama: nama, id: idGuru }) };
 })();
