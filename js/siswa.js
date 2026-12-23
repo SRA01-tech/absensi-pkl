@@ -1,14 +1,6 @@
 // Alur siswa: login, beranda, kamera, GPS, watermark, kirim absen (tidak diubah).
 let st, stream, watchId = null, pos = null, facing = 'user', jenis = 'Masuk', offset = 0, foto = null, snap = null;
 
-$('f-login').onsubmit = e => {
-  e.preventDefault(); busy(true); note('login', '');
-  google.script.run.withSuccessHandler(r => {
-    if (!r.ok) { busy(false); return note('login', r.msg); }
-    tok = r.token; $('pin').value = ''; r.role === 'guru' ? Dash.mulai(r.nama, $('nis').value.trim()) : load();
-  }).withFailureHandler(x => fail(x, 'login')).login($('nis').value, $('pin').value, dev());
-};
-
 function load(flash) {
   busy(true);
   google.script.run.withSuccessHandler(s => {

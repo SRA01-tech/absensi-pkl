@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" role="img" aria-label="Siswa PKL dan pembimbing di depan laptop">
+  <rect width="360" height="250" rx="18" fill="#EAF1FF"/>
+  <!-- papan monitor di dinding -->
+  <rect x="22" y="22" width="150" height="104" rx="8" fill="#fff" stroke="#C7D7F5" stroke-width="2"/>
+  <circle cx="56" cy="52" r="11" fill="#93B4F0"/><rect x="42" y="66" width="28" height="22" rx="10" fill="#93B4F0"/>
+  <rect x="86" y="42" width="70" height="8" rx="4" fill="#DCE7FB"/><rect x="86" y="58" width="52" height="8" rx="4" fill="#DCE7FB"/>
+  <rect x="42" y="98" width="30" height="16" rx="3" fill="#BFD3F6"/><rect x="80" y="104" width="30" height="10" rx="3" fill="#2563EB" opacity=".75"/><rect x="118" y="94" width="30" height="20" rx="3" fill="#BFD3F6"/>
+  <!-- jam dan perisai (ikon pendukung) -->
+  <circle cx="318" cy="46" r="24" fill="#fff" stroke="#C7D7F5" stroke-width="2"/><circle cx="318" cy="46" r="14" fill="none" stroke="#2563EB" stroke-width="3"/><path d="M318 38v9l6 4" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="324" cy="104" r="22" fill="#fff" stroke="#C7D7F5" stroke-width="2"/><path d="M324 92l11 4v9c0 8-5 13-11 16-6-3-11-8-11-16v-9z" fill="#22C55E"/><path d="M318.5 105l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- lantai dan meja -->
+  <rect x="0" y="214" width="360" height="36" fill="#D6E4FB"/>
+  <rect x="88" y="168" width="226" height="10" rx="4" fill="#C98B5A"/><rect x="104" y="178" width="8" height="40" fill="#B67845"/><rect x="290" y="178" width="8" height="40" fill="#B67845"/>
+  <!-- tanaman -->
+  <path d="M38 214c-6-26-2-44 6-56 4 14 4 32-6 56z" fill="#3E9B5B"/><path d="M44 214c8-20 18-32 30-36-2 16-10 28-30 36z" fill="#58B873"/><path d="M40 214c-14-12-20-24-20-38 12 8 20 22 20 38z" fill="#2F8A4C"/>
+  <path d="M26 214h30l-4 20H30z" fill="#fff" stroke="#D9E2F2" stroke-width="2"/>
+  <!-- laptop -->
+  <path d="M138 166l-8 2h-0 80l-6-2z" fill="none"/>
+  <rect x="146" y="118" width="84" height="50" rx="5" fill="#9AA7BD"/><rect x="151" y="123" width="74" height="40" rx="3" fill="#E7EEF9"/>
+  <rect x="158" y="131" width="30" height="5" rx="2.5" fill="#93B4F0"/><rect x="158" y="142" width="48" height="5" rx="2.5" fill="#BFD3F6"/><rect x="158" y="153" width="38" height="5" rx="2.5" fill="#BFD3F6"/>
+  <path d="M136 168h104l-6 -5H142z" fill="#B8C3D6"/>
+  <!-- buku dan cangkir -->
+  <rect x="252" y="160" width="46" height="8" rx="2" fill="#1E3A8A"/><rect x="256" y="156" width="40" height="5" rx="2" fill="#F8FAFC"/>
+  <!-- siswa (duduk) -->
+  <g transform="translate(-58 0)">
+  <rect x="150" y="190" width="46" height="26" rx="6" fill="#2D3F6B"/>
+  <path d="M158 192c-4-24 0-44 22-48 20 0 26 16 22 48z" fill="#2F5FA8"/>
+  <circle cx="178" cy="124" r="15" fill="#F2C6A0"/><path d="M163 122c0-14 12-20 22-16 8 2 10 10 8 16-6-6-18-8-30 0z" fill="#2B2B3A"/>
+  <path d="M192 156l24 8" stroke="#F2C6A0" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- pembimbing (berdiri) -->
+  <path d="M262 214l4-38h18l4 38z" fill="#1E2A4F"/>
+  <path d="M258 178c-2-30 6-52 26-54 18 2 26 22 24 54z" fill="#27396B"/>
+  <circle cx="284" cy="108" r="15" fill="#E9B890"/><path d="M268 110c-4-18 8-30 22-28 14 2 18 16 14 36-4-6-4-12-8-16-6 4-16 4-28 8z" fill="#3A2A22"/>
+  <path d="M262 138l-24 24" stroke="#27396B" stroke-width="10" stroke-linecap="round"/><circle cx="236" cy="164" r="5" fill="#E9B890"/>
+  <path d="M275 128l9 14 9-14" fill="#fff"/>
+</svg>

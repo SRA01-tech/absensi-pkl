@@ -23,7 +23,7 @@ const busy = b => $('busy').hidden = !b;
 function note(id, text, kind) { const e = $('m-' + id); e.textContent = text || ''; e.className = 'msg ' + (kind || ''); e.hidden = !text; }
 function show(v) {
   ['login', 'home', 'cam'].forEach(x => $('v-' + x).hidden = x !== v);
-  document.querySelector('main').hidden = v === 'dash';
+  document.querySelector('main').hidden = v === 'dash' || v === 'login';
   $('v-dash').hidden = v !== 'dash';
 }
 function sesiHabis(m) { tok = null; if (typeof Dash !== 'undefined') Dash.reset(); show('login'); note('login', m); }

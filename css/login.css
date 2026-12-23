@@ -1,0 +1,44 @@
+/* Halaman login: split screen di desktop, kartu di tengah untuk HP. */
+.lg{--p:#2563EB;--ph:#1D4ED8;--ink:#0F172A;--mut:#64748B;--gar:#CBD5E1;
+  min-height:100vh;display:grid;place-items:center;padding:16px;background:#F1F5F9;color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lg *{box-sizing:border-box}
+.lg h1,.lg h2,.lg p{margin:0}
+.lg-kartu{width:100%;max-width:440px;overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.lg-atas{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#EFF6FF;border-bottom:1px solid #E2E8F0}
+.lg-logo{flex:none;width:40px;height:40px;border-radius:10px}
+.lg-merek{min-width:0}.lg-merek strong{display:block;font-size:.9375rem;letter-spacing:.02em;color:#1E3A8A}
+.lg-merek span{display:block;font-size:.75rem;color:#475569}
+.lg-badge{margin-left:auto;padding:2px 10px;border-radius:999px;background:#DBEAFE;color:var(--ph);font-size:.75rem;font-weight:700}
+.lg-visual{display:none}
+.lg-form{padding:24px 20px 20px}
+.lg-judul{font-size:1.5rem;line-height:1.25;font-weight:700}
+.lg-sub{margin:4px 0 18px;font-size:.875rem;color:var(--mut)}
+.lg label{display:block;margin:14px 0 6px;font-size:.875rem;font-weight:600}
+.lg-field{position:relative}
+.lg-field>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94A3B8;pointer-events:none}
+.lg input{width:100%;height:48px;padding:0 14px 0 44px;margin:0;border:1.5px solid var(--gar);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+.lg input::placeholder{color:#94A3B8}
+.lg input:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+.lg input#pin{padding-right:50px}
+.lg button.lg-mata{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:40px;margin:0;border:0;border-radius:10px;background:none;color:#64748B;cursor:pointer}
+.lg button.lg-mata:hover{background:#F1F5F9}.lg button.lg-mata:focus-visible{outline:2px solid var(--p)}
+.lg button.lg-masuk{width:100%;height:48px;margin:20px 0 0;border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:background .15s,transform .05s}
+.lg button.lg-masuk:hover{background:var(--ph)}.lg button.lg-masuk:active{transform:translateY(1px)}
+.lg button.lg-masuk:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+.lg button.lg-masuk:disabled{opacity:.75;cursor:progress}
+.lg .msg{margin:14px 0 0;padding:10px 12px;border:1px solid #FCA5A5;border-radius:10px;background:#FEF2F2;color:#991B1B;font-size:.875rem;font-weight:600}
+.lg-catatan{margin-top:16px;text-align:center;font-size:.8125rem;color:var(--mut)}
+.lg-kaki{padding:12px 20px;background:#F8FAFC;border-top:1px solid #E2E8F0;text-align:center;font-size:.75rem;color:var(--mut)}
+@media (min-width:860px){
+  .lg{padding:32px}
+  .lg-kartu{max-width:980px}
+  .lg-isi{display:grid;grid-template-columns:1.05fr 1fr}
+  .lg-visual{display:flex;flex-direction:column;gap:14px;padding:28px;background:linear-gradient(160deg,#2563EB,#1D4ED8);color:#fff}
+  .lg-visual h2{font-size:1.5rem;line-height:1.25}
+  .lg-visual p{font-size:.9375rem;color:#DBEAFE}
+  .lg-visual img{display:block;width:100%;height:auto;margin-top:auto;border-radius:16px}
+  .lg-visual small{font-size:.75rem;color:#BFDBFE}
+  .lg-form{display:flex;flex-direction:column;justify-content:center;padding:40px 48px}
+}
+@media (prefers-reduced-motion:reduce){.lg button.lg-masuk{transition:none}}

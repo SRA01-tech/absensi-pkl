@@ -5,22 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563EB">
 <title>Absensi PKL</title>
-<link rel="stylesheet" href="css/siswa.css?v=t3">
-<link rel="stylesheet" href="css/dash.css?v=t3">
+<link rel="stylesheet" href="css/siswa.css?v=t4">
+<link rel="stylesheet" href="css/login.css?v=t4">
+<link rel="stylesheet" href="css/dash.css?v=t4">
 </head>
 <body>
-<main>
-  <section id="v-login">
-    <h1>Absensi PKL</h1>
-    <p class="muted">Masuk dengan NIS (siswa) atau ID Guru, beserta PIN.</p>
-    <form id="f-login" autocomplete="off">
-      <label for="nis">NIS atau ID Guru</label><input id="nis" inputmode="numeric" required>
-      <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" required>
-      <button type="submit">Masuk</button>
-    </form>
-    <div id="m-login" class="msg" hidden></div>
-  </section>
+<div id="v-login" class="lg">
+  <div class="lg-kartu">
+    <header class="lg-atas">
+      <img class="lg-logo" src="img/logo.svg" alt="" width="40" height="40">
+      <div class="lg-merek"><strong>PKL MONITORING</strong><span>Sistem Monitoring Praktik Kerja Lapangan</span></div>
+      <span class="lg-badge">Portal</span>
+    </header>
+    <div class="lg-isi">
+      <aside class="lg-visual">
+        <h2>Pantau PKL lebih mudah.</h2>
+        <p>Satu platform untuk memantau aktivitas dan kehadiran siswa selama Praktik Kerja Lapangan.</p>
+        <img src="img/ilustrasi-pkl.svg" alt="" width="360" height="250">
+        <small>Praktik Kerja Lapangan · Tahun Pelajaran 2026/2027</small>
+      </aside>
+      <section class="lg-form">
+        <h1 class="lg-judul">Selamat Datang!</h1>
+        <p class="lg-sub">Silakan masuk untuk melanjutkan.</p>
+        <form id="f-login" autocomplete="off" novalidate>
+          <label for="nis">NIS atau ID Guru</label>
+          <div class="lg-field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <input id="nis" inputmode="numeric" placeholder="Masukkan NIS atau ID Guru" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+          </div>
+          <label for="pin">Password</label>
+          <div class="lg-field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <input id="pin" type="password" inputmode="numeric" placeholder="Masukkan password" required>
+            <button type="button" id="lg-mata" class="lg-mata" aria-label="Tampilkan password" aria-pressed="false"><svg class="lg-mata-buka" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="lg-mata-tutup" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 6.6A16.6 16.6 0 002 12s3.6 7 10 7a10 10 0 004.2-.9"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg></button>
+          </div>
+          <div id="m-login" class="msg" role="alert" hidden></div>
+          <button type="submit" id="lg-masuk" class="lg-masuk">Masuk</button>
+        </form>
+        <p class="lg-catatan">Akses khusus siswa dan guru pembimbing</p>
+      </section>
+    </div>
+    <footer class="lg-kaki">© 2026 PKL Monitoring<span id="lg-sekolah"></span></footer>
+  </div>
+</div>
 
+<main hidden>
   <section id="v-home" hidden>
     <h1 id="h-nama"></h1>
     <p class="muted" id="h-ins"></p>
@@ -63,12 +92,13 @@
 <div id="busy" hidden>Memproses…</div>
 
 <script src="js/config.js"></script>
-<script src="js/api.js?v=t3"></script>
-<script src="js/siswa.js?v=t3"></script>
-<script src="js/dash-data.js?v=t3"></script>
-<script src="js/dash-core.js?v=t3"></script>
-<script src="js/dash-rekap.js?v=t3"></script>
-<script src="js/dash-laporan.js?v=t3"></script>
-<script src="js/dash-profil.js?v=t3"></script>
+<script src="js/api.js?v=t4"></script>
+<script src="js/siswa.js?v=t4"></script>
+<script src="js/dash-data.js?v=t4"></script>
+<script src="js/dash-core.js?v=t4"></script>
+<script src="js/dash-rekap.js?v=t4"></script>
+<script src="js/dash-laporan.js?v=t4"></script>
+<script src="js/dash-profil.js?v=t4"></script>
+<script src="js/login.js?v=t4"></script>
 </body>
 </html>

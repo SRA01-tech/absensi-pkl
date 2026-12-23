@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="PKL Monitoring">
+  <rect width="40" height="40" rx="10" fill="#2563EB"/>
+  <path d="M20 11 7 17.2 20 23.4 33 17.2z" fill="#fff"/>
+  <path d="M12.5 20.6v5.2c0 2.2 3.4 4.2 7.5 4.2s7.5-2 7.5-4.2v-5.2L20 24.2z" fill="#fff" opacity=".9"/>
+  <path d="M33 17.4v7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
