@@ -39,3 +39,14 @@ main{max-width:none;margin:0;padding:0}
 #busy::before{content:"";width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sw-putar .8s linear infinite}
 @keyframes sw-putar{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#busy::before{animation:none}}
+
+/* S2: ringkasan, aktivitas, rekap */
+#sw-konten{display:grid;gap:12px}
+.sw-aksi-utama{margin:4px 0}
+#sw-ringkas .d-kartu-kepala{align-items:center;margin-bottom:4px}
+#sw-ringkas .d-btn{min-height:40px;font-size:.875rem}
+#sw-aktif .sw-judul{margin-bottom:4px}
+.sw-akt{display:grid;gap:0}.sw-akt .d-meta{margin:0}
+.sw-rekap-isi{display:grid;gap:12px;margin-top:12px}
+.sw-rekap-isi .sw-judul{margin-bottom:6px}
+.sw-rekap-isi .d-kal{margin-top:8px}

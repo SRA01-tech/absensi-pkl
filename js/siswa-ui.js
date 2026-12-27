@@ -8,7 +8,9 @@ const SiswaUI = (() => {
     kamera: '<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/>', ganti: '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',
     gedung: '<rect x="4" y="3" width="12" height="18" rx="1"/><path d="M16 9h4v12h-4M8 7h4M8 11h4M8 15h4"/>',
     peta: '<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
-    centang: '<path d="M5 12l5 5 9-10"/>', kiri: '<path d="M15 6l-6 6 6 6"/>'
+    centang: '<path d="M5 12l5 5 9-10"/>', kiri: '<path d="M15 6l-6 6 6 6"/>', kanan: '<path d="M9 6l6 6-6 6"/>',
+    kalender: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    gambar: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>'
   };
   function ikon(n, u) {
     const s = document.createElementNS(NS, 'svg');
@@ -37,14 +39,19 @@ const SiswaUI = (() => {
       : 'Kamera tidak bisa dibuka. Buka tautan lewat Chrome atau Safari.';
   }
 
-  const HAL = ['beranda', 'profil'];
+  const HAL = ['beranda', 'rekap', 'profil'];
   function pilih() {
     const h = HAL.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'beranda';
     HAL.forEach(x => $('sw-' + x).hidden = x !== h);
     document.querySelectorAll('#v-home .d-nav a').forEach(a => { if (a.dataset.hal === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (h === 'rekap' && typeof SiswaRekap !== 'undefined') SiswaRekap.buka();
   }
   window.addEventListener('hashchange', () => { if (!$('v-home').hidden) { pilih(); window.scrollTo(0, 0); } });
-  $('b-keluar').addEventListener('click', () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } });
+  $('b-keluar').addEventListener('click', () => {
+    seqR++; SiswaData.bersih(); ringkasData = null; sTerakhir = null;   // data siswa ini tidak boleh terlihat oleh pengguna berikutnya
+    ['sw-ringkas-isi', 'sw-aktif-isi', 'sw-rekap', 'd-sheet-badan'].forEach(i => $(i).textContent = '');
+    try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  });
   $('sw-ulang').onclick = () => load();
 
   function blok(id, ada) { const b = $(id); b.className = 'd-blok ' + (ada ? 'ada' : 'kosong'); b.querySelector('strong').textContent = ada ? 'Tercatat' : 'Belum absen'; }
@@ -62,16 +69,66 @@ const SiswaUI = (() => {
     $('b-masuk').hidden = $('b-masuk').disabled; $('b-pulang').hidden = $('b-pulang').disabled;   // yang tampil selalu yang aktif
     $('sw-lengkap').hidden = !(s.masuk && s.pulang);
     $('sw-p-avatar').textContent = inisial(s.nama); $('sw-p-nama').textContent = s.nama;
-    const box = $('sw-p-info'); box.textContent = '';
-    [['NIS', $('nis').value.trim()], ['Instansi PKL', s.instansi], ['Tahun pelajaran', Dash.config.tahun]].filter(r => r[1]).forEach(([a, b]) => {
-      const r = el('div', 'd-baris'); r.append(el('span', '', a), el('strong', '', b)); box.append(r);
-    });
+    sTerakhir = s; muatRingkas(); isiProfil();
     pilih();
+  }
+
+  // ---- data tambahan dari server (hanya tampilan; status hari dihitung server)
+  let seqR = 0, ringkasData = null, sTerakhir = null;
+  const hitung = h => { const c = { H: 0, M: 0, T: 0, I: 0, S: 0, A: 0, W: 0, L: 0, X: 0 }; h.forEach(x => c[x[0]]++); return c; };
+  const persen = (a, b) => b ? Math.round(a * 100 / b) + '%' : '-';
+  function statBlok(d) {
+    const c = hitung(d.h), ef = c.H + c.M + c.T + c.A, w = el('div');
+    const grid = (arr, cls) => { const g = el('div', 'd-stat-grid ' + (cls || '')); arr.forEach(([a, b]) => { const e = el('div', 'd-stat'); e.append(el('strong', '', String(a)), el('span', '', b)); g.append(e); }); return g; };
+    w.append(grid([[ef, 'Hari efektif'], [c.H, 'Lengkap'], [c.M, 'Masuk saja'], [c.T, 'Tidak ada'], [c.I + c.S, 'Izin/Sakit']]),
+             grid([[persen(c.H + c.M, ef), 'Absen masuk'], [persen(c.H + c.A, ef), 'Absen pulang'], [persen(c.H, ef), 'Absen lengkap']], 'tiga'));
+    return w;
+  }
+  const fmtTgl = (t, o) => Dash.fmt(t, o);
+  function isiProfil() {
+    if (!sTerakhir) return;
+    const p = (ringkasData && ringkasData.profil) || {}, o = { day: 'numeric', month: 'long', year: 'numeric' };
+    const periode = p.mulai && p.selesai ? fmtTgl(p.mulai, o) + ' – ' + fmtTgl(p.selesai, o) : p.mulai ? 'Mulai ' + fmtTgl(p.mulai, o) : '';
+    const box = $('sw-p-info'); box.textContent = '';
+    [['NIS', $('nis').value.trim()], ['Kelas', p.kelas], ['Instansi PKL', sTerakhir.instansi], ['Guru pembimbing', p.pembimbing], ['Periode PKL', periode], ['Tahun pelajaran', p.tahun || Dash.config.tahun]]
+      .filter(r => r[1]).forEach(([a, b]) => { const r = el('div', 'd-baris'); r.append(el('span', '', a), el('strong', '', b)); box.append(r); });
+  }
+  function muatRingkas() {
+    const my = ++seqR; ringkasData = null;
+    $('sw-sub').textContent = 'Siswa PKL'; $('sw-bulan').textContent = '';
+    ['sw-ringkas-isi', 'sw-aktif-isi'].forEach(i => { $(i).textContent = ''; $(i).append(Dash.skeleton(1)); }); $('sw-rekap').textContent = '';
+    SiswaData.ringkas('', true).then(d => { if (my === seqR) isiRingkas(d); }).catch(e => { if (my === seqR) ringkasGagal(e); });
+  }
+  function ringkasGagal(e) {
+    $('sw-aktif-isi').textContent = '';
+    const r = $('sw-ringkas-isi'); r.textContent = ''; r.append(Dash.galat(ramah(e), muatRingkas));
+  }
+  function isiRingkas(d) {
+    ringkasData = d; const p = d.profil, s = sTerakhir;
+    $('sw-sub').textContent = p.kelas ? p.kelas + ' · Siswa PKL' : 'Siswa PKL';
+    $('sw-bulan').textContent = Dash.fmt(d.bulan + '-01', { month: 'long', year: 'numeric' });
+    const r = $('sw-ringkas-isi'); r.textContent = ''; r.append(statBlok(d));
+    const [k, jm, jp] = d.hariIniCell;                                   // jam tercatat hari ini
+    if ($('sw-b-masuk').classList.contains('ada') && jm) $('sw-b-masuk').querySelector('strong').textContent = jm;
+    if ($('sw-b-pulang').classList.contains('ada') && jp) $('sw-b-pulang').querySelector('strong').textContent = jp;
+    if (s && !s.masuk && !s.pulang && (k === 'L' || k === 'I' || k === 'S')) {   // libur atau izin hari ini
+      const x = k === 'L' ? ['Libur', 'st-libur'] : [k === 'I' ? 'Izin' : 'Sakit', 'st-izin'];
+      $('sw-kartu').className = 'd-kartu sw-status ' + x[1]; $('sw-lencana').className = 'd-lencana ' + x[1]; $('sw-lencana').textContent = x[0];
+    }
+    const a = $('sw-aktif-isi'); a.textContent = '';
+    if (!d.terakhir.length) a.append(el('p', 'd-info', 'Belum ada aktivitas absensi.'));
+    d.terakhir.forEach(x => {
+      const row = el('div', 'd-baris'), kiri = el('span'), kanan = el('strong', '', x.jam);
+      kiri.append(el('strong', '', 'Absen ' + x.jenis.toLowerCase()), el('span', 'd-meta', Dash.fmt(x.tgl, { weekday: 'short', day: 'numeric', month: 'short' })));
+      if (x.ket) kanan.append(' ', el('span', 'd-lencana st-masuk', x.ket));
+      kiri.className = 'sw-akt'; row.append(kiri, kanan); a.append(row);
+    });
+    isiProfil();
   }
   function gagalMuat(x) {
     busy(false); const m = ramah(x).message;
     if (/Sesi habis/.test(m)) return sesiHabis(m);
     $('sw-konten').hidden = true; $('sw-ulang').hidden = false; note('home', m); show('home'); pilih();
   }
-  return { render, ramah, gagalMuat, pesanKamera };
+  return { render, ramah, gagalMuat, pesanKamera, ikon, statBlok };
 })();

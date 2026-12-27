@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563EB">
 <title>Absensi PKL</title>
-<link rel="stylesheet" href="css/siswa.css?v=t5">
-<link rel="stylesheet" href="css/login.css?v=t5">
-<link rel="stylesheet" href="css/dash.css?v=t5">
-<link rel="stylesheet" href="css/siswa-app.css?v=t5">
+<link rel="stylesheet" href="css/siswa.css?v=t6">
+<link rel="stylesheet" href="css/login.css?v=t6">
+<link rel="stylesheet" href="css/dash.css?v=t6">
+<link rel="stylesheet" href="css/siswa-app.css?v=t6">
 </head>
 <body>
 <div id="v-login" class="lg">
@@ -38,8 +38,8 @@
           <div class="lg-field">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
             <input id="pin" type="PIN" inputmode="numeric" placeholder="Masukkan PIN" required>
-            <button type="button" id="lg-mata" class="lg-mata" aria-label="Tampilkan PIN" aria-pressed="false"><svg class="lg-mata-buka" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="lg-mata-tutup" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 6.6A16.6 16.6 0 002 12s3.6 7 10 7a10 10 0 004.2-.9"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg></button>
-          </div>
+            <button type="button" id="lg-mata" class="lg-mata" aria-label="Tampilkan PIN" aria-pressed="false"><svg class="lg-mata-buka" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="lg-mata-tutup" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke("currentColor", stroke-width("2", stroke-linecap("round", stroke-linejoin("round", aria-hidden("true", hidden)<path d("M3 3l18 18"/><path d("M10.6 5.2A10.6 10.6 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 
+
           <div id="m-login" class="msg" role="alert" hidden></div>
           <button type="submit" id="lg-masuk" class="lg-masuk">Masuk</button>
         </form>
@@ -55,11 +55,11 @@
     <div class="d-app">
       <aside class="d-sisi">
         <div class="d-merek"><img src="img/logo.svg" alt="" width="36" height="36" style="border-radius:10px"><span class="d-merek-teks">PKL Monitoring</span></div>
-        <nav class="d-nav d-nav-sisi" aria-label="Menu utama"><a href="#beranda" data-hal="beranda"><span data-ik="rumah" data-ukuran="22"></span><span>Beranda</span></a><a href="#profil" data-hal="profil"><span data-ik="pengguna" data-ukuran="22"></span><span>Profil</span></a></nav>
+        <nav class="d-nav d-nav-sisi" aria-label="Menu utama"><a href="#beranda" data-hal="beranda"><span data-ik="rumah" data-ukuran="22"></span><span>Beranda</span></a><a href="#rekap" data-hal="rekap"><span data-ik="kalender" data-ukuran="22"></span><span>Rekap</span></a><a href="#profil" data-hal="profil"><span data-ik="pengguna" data-ukuran="22"></span><span>Profil</span></a></nav>
       </aside>
       <div class="d-utama">
         <header class="d-atas sw-atas">
-          <div class="sw-salam"><p id="sw-sapa">Selamat datang,</p><h1 id="sw-nama">Dashboard Siswa</h1></div>
+          <div class="sw-salam"><p id="sw-sapa">Selamat datang,</p><h1 id="sw-nama">Dashboard Siswa</h1><p id="sw-sub">Siswa PKL</p></div>
           <a class="d-akun" href="#profil" aria-label="Profil"><span class="d-avatar" id="sw-avatar"></span></a>
         </header>
         <div class="d-isi">
@@ -85,8 +85,14 @@
                 <p class="sw-petunjuk">Pastikan wajah dan papan nama instansi terlihat, serta kamera dan GPS aktif.</p>
               </div>
               <article class="d-kartu sw-lokasi"><span class="sw-lokasi-ik"><span data-ik="peta" data-ukuran="22"></span></span><span><strong id="sw-lok-nama"></strong><span id="sw-lok-titik"></span></span></article>
+              <article class="d-kartu" id="sw-ringkas">
+                <div class="d-kartu-kepala"><div><h2 class="sw-judul">Ringkasan bulan ini</h2><p class="d-meta" id="sw-bulan"></p></div><a class="d-btn d-btn-garis" href="#rekap">Lihat rekap</a></div>
+                <div id="sw-ringkas-isi"></div>
+              </article>
+              <article class="d-kartu" id="sw-aktif"><h2 class="sw-judul">Aktivitas terakhir</h2><div id="sw-aktif-isi"></div></article>
             </div>
           </section>
+          <section id="sw-rekap" hidden></section>
           <section id="sw-profil" hidden>
             <div class="d-hal-kepala"><h2>Profil</h2></div>
             <div class="d-profil">
@@ -97,7 +103,7 @@
           </section>
         </div>
       </div>
-      <nav class="d-nav d-nav-bawah" aria-label="Menu utama"><a href="#beranda" data-hal="beranda"><span data-ik="rumah" data-ukuran="22"></span><span>Beranda</span></a><a href="#profil" data-hal="profil"><span data-ik="pengguna" data-ukuran="22"></span><span>Profil</span></a></nav>
+      <nav class="d-nav d-nav-bawah" aria-label="Menu utama"><a href="#beranda" data-hal="beranda"><span data-ik="rumah" data-ukuran="22"></span><span>Beranda</span></a><a href="#rekap" data-hal="rekap"><span data-ik="kalender" data-ukuran="22"></span><span>Rekap</span></a><a href="#profil" data-hal="profil"><span data-ik="pengguna" data-ukuran="22"></span><span>Profil</span></a></nav>
     </div>
   </section>
 
@@ -135,14 +141,16 @@
 <div id="busy" hidden>Memproses…</div>
 
 <script src="js/config.js"></script>
-<script src="js/api.js?v=t5"></script>
-<script src="js/siswa.js?v=t5"></script>
-<script src="js/dash-data.js?v=t5"></script>
-<script src="js/dash-core.js?v=t5"></script>
-<script src="js/dash-rekap.js?v=t5"></script>
-<script src="js/dash-laporan.js?v=t5"></script>
-<script src="js/dash-profil.js?v=t5"></script>
-<script src="js/siswa-ui.js?v=t5"></script>
-<script src="js/login.js?v=t5"></script>
+<script src="js/api.js?v=t6"></script>
+<script src="js/siswa.js?v=t6"></script>
+<script src="js/dash-data.js?v=t6"></script>
+<script src="js/dash-core.js?v=t6"></script>
+<script src="js/dash-rekap.js?v=t6"></script>
+<script src="js/dash-laporan.js?v=t6"></script>
+<script src="js/dash-profil.js?v=t6"></script>
+<script src="js/siswa-data.js?v=t6"></script>
+<script src="js/siswa-ui.js?v=t6"></script>
+<script src="js/siswa-rekap.js?v=t6"></script>
+<script src="js/login.js?v=t6"></script>
 </body>
 </html>
