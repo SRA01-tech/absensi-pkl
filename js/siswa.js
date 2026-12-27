@@ -1,17 +1,15 @@
-// Alur siswa: login, beranda, kamera, GPS, watermark, kirim absen (tidak diubah).
+// Alur siswa: beranda, kamera, GPS, watermark, kirim absen. Logika tidak diubah; hanya penyajian ke SiswaUI.
 let st, stream, watchId = null, pos = null, facing = 'user', jenis = 'Masuk', offset = 0, foto = null, snap = null;
 
 function load(flash) {
   busy(true);
   google.script.run.withSuccessHandler(s => {
     busy(false); st = s; offset = s.now - Date.now();
-    $('h-nama').textContent = s.nama; $('h-ins').textContent = s.instansi;
-    $('s-masuk').textContent = s.masuk ? 'Sudah' : 'Belum'; $('s-masuk').className = s.masuk ? 'ok' : '';
-    $('s-pulang').textContent = s.pulang ? 'Sudah' : 'Belum'; $('s-pulang').className = s.pulang ? 'ok' : '';
     $('b-masuk').disabled = s.masuk; $('b-pulang').disabled = !s.masuk || s.pulang;
+    SiswaUI.render(s);
     flash ? note('home', flash.t, flash.k) : s.titik ? note('home', '') : note('home', 'Titik lokasi instansi belum ditetapkan. Absen Anda akan diperiksa guru.', 'warn');
     show('home');
-  }).withFailureHandler(x => fail(x, 'home')).status(tok);
+  }).withFailureHandler(x => SiswaUI.gagalMuat(x)).status(tok);
 }
 
 function openCam(j) {
@@ -22,7 +20,7 @@ function openCam(j) {
     $('c-tan').textContent = 'Tantangan: ' + s.tantangan;
     $('c-hint').textContent = 'Wajah, papan nama ' + s.instansi + ', dan tantangan di atas harus terlihat dalam foto.';
     show('cam'); startCam();
-  }).withFailureHandler(x => fail(x, 'home')).status(tok);
+  }).withFailureHandler(x => fail(SiswaUI.ramah(x), 'home')).status(tok);
 }
 
 async function startCam() {
@@ -33,7 +31,7 @@ async function startCam() {
     if (stream) stream.getTracks().forEach(t => t.stop());
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
     $('video').srcObject = stream; $('video').style.transform = facing === 'user' ? 'scaleX(-1)' : 'none';
-  } catch (e) { stream = null; note('cam', 'Kamera tidak bisa dibuka (' + e.name + '). Izinkan akses kamera, dan buka tautan lewat Chrome atau Safari.'); }
+  } catch (e) { stream = null; note('cam', SiswaUI.pesanKamera(e)); }
   startGps(); upd();
 }
 function startGps() {
@@ -76,7 +74,7 @@ $('send').onclick = () => {
   google.script.run.withSuccessHandler(r => {
     stopCam();
     load({ t: 'Absen ' + r.jenis.toLowerCase() + ' tercatat pukul ' + r.jam + (r.telat ? ' (terlambat).' : '.'), k: r.telat ? 'warn' : 'good' });
-  }).withFailureHandler(x => fail(x, 'cam'))
+  }).withFailureHandler(x => fail(SiswaUI.ramah(x), 'cam'))
     .absen(tok, { jenis: jenis, lat: snap.lat, lng: snap.lng, akurasi: snap.akurasi, tantangan: st.tantangan, foto: foto });
 };
 $('b-masuk').onclick = () => openCam('Masuk');

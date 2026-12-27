@@ -12,7 +12,7 @@
     return m;
   }
   mata.onclick = () => {
-    const tampil = pin.type === 'password';
+    const tampil = pin.type === 'PIN';
     pin.type = tampil ? 'text' : 'PIN';
     mata.setAttribute('aria-pressed', tampil); mata.setAttribute('aria-label', tampil ? 'Sembunyikan PIN' : 'Tampilkan PIN');
     mata.querySelector('.lg-mata-buka').hidden = tampil; mata.querySelector('.lg-mata-tutup').hidden = !tampil;
@@ -26,7 +26,7 @@
     api('login', [nis.value, pin.value, dev()]).then(r => {
       sibuk(false);
       if (!r.ok) return note('login', pesan(r.msg));
-      tok = r.token; pin.value = ''; if (pin.type !== 'password') mata.onclick();
+      tok = r.token; pin.value = ''; if (pin.type !== 'PIN') mata.onclick();
       r.role === 'guru' ? Dash.mulai(r.nama, nis.value.trim()) : load();
     }).catch(x => { sibuk(false); note('login', pesan(x && x.message)); });
   };

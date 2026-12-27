@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563EB">
 <title>Absensi PKL</title>
-<link rel="stylesheet" href="css/siswa.css?v=t4">
-<link rel="stylesheet" href="css/login.css?v=t4">
-<link rel="stylesheet" href="css/dash.css?v=t4">
+<link rel="stylesheet" href="css/siswa.css?v=t5">
+<link rel="stylesheet" href="css/login.css?v=t5">
+<link rel="stylesheet" href="css/dash.css?v=t5">
+<link rel="stylesheet" href="css/siswa-app.css?v=t5">
 </head>
 <body>
 <div id="v-login" class="lg">
@@ -36,8 +37,8 @@
           <label for="pin">PIN</label>
           <div class="lg-field">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-            <input id="pin" type="password" inputmode="numeric" placeholder="Masukkan PIN" required>
-            <button type="button" id="lg-mata" class="lg-mata" aria-label="Tampilkan password" aria-pressed="false"><svg class="lg-mata-buka" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="lg-mata-tutup" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 6.6A16.6 16.6 0 002 12s3.6 7 10 7a10 10 0 004.2-.9"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg></button>
+            <input id="pin" type="PIN" inputmode="numeric" placeholder="Masukkan PIN" required>
+            <button type="button" id="lg-mata" class="lg-mata" aria-label="Tampilkan PIN" aria-pressed="false"><svg class="lg-mata-buka" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="lg-mata-tutup" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 6.6A16.6 16.6 0 002 12s3.6 7 10 7a10 10 0 004.2-.9"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg></button>
           </div>
           <div id="m-login" class="msg" role="alert" hidden></div>
           <button type="submit" id="lg-masuk" class="lg-masuk">Masuk</button>
@@ -50,29 +51,71 @@
 </div>
 
 <main hidden>
-  <section id="v-home" hidden>
-    <h1 id="h-nama"></h1>
-    <p class="muted" id="h-ins"></p>
-    <div class="row"><span>Absen masuk</span><b id="s-masuk"></b></div>
-    <div class="row"><span>Absen pulang</span><b id="s-pulang"></b></div>
-    <div id="m-home" class="msg" hidden></div>
-    <button id="b-masuk">Absen masuk</button>
-    <button id="b-pulang" class="alt">Absen pulang</button>
-    <button id="b-keluar" class="ghost">Keluar</button>
+  <section id="v-home" class="dash sw" hidden>
+    <div class="d-app">
+      <aside class="d-sisi">
+        <div class="d-merek"><img src="img/logo.svg" alt="" width="36" height="36" style="border-radius:10px"><span class="d-merek-teks">PKL Monitoring</span></div>
+        <nav class="d-nav d-nav-sisi" aria-label="Menu utama"><a href="#beranda" data-hal="beranda"><span data-ik="rumah" data-ukuran="22"></span><span>Beranda</span></a><a href="#profil" data-hal="profil"><span data-ik="pengguna" data-ukuran="22"></span><span>Profil</span></a></nav>
+      </aside>
+      <div class="d-utama">
+        <header class="d-atas sw-atas">
+          <div class="sw-salam"><p id="sw-sapa">Selamat datang,</p><h1 id="sw-nama">Dashboard Siswa</h1></div>
+          <a class="d-akun" href="#profil" aria-label="Profil"><span class="d-avatar" id="sw-avatar"></span></a>
+        </header>
+        <div class="d-isi">
+          <section id="sw-beranda">
+            <div id="m-home" class="msg" role="status" hidden></div>
+            <button type="button" id="sw-ulang" class="d-btn d-btn-utama sw-ulang" hidden>Coba lagi</button>
+            <div id="sw-konten">
+              <article class="d-kartu sw-status st-tunggu" id="sw-kartu">
+                <div class="d-kartu-kepala">
+                  <div><h2 class="sw-judul">Status kehadiran hari ini</h2><p class="d-meta" id="sw-tgl"></p></div>
+                  <span class="d-lencana" id="sw-lencana"></span>
+                </div>
+                <div class="d-tahap">
+                  <div class="d-blok kosong" id="sw-b-masuk"><span class="d-blok-label sw-blok-ik"><span data-ik="masuk" data-ukuran="16"></span> Absen masuk</span><strong class="d-blok-waktu">Belum absen</strong></div>
+                  <div class="d-blok kosong" id="sw-b-pulang"><span class="d-blok-label sw-blok-ik"><span data-ik="keluar" data-ukuran="16"></span> Absen pulang</span><strong class="d-blok-waktu">Belum absen</strong></div>
+                </div>
+                <p class="d-meta d-ins"><span data-ik="gedung" data-ukuran="16"></span><span id="sw-ins"></span></p>
+              </article>
+              <div class="sw-aksi-utama">
+                <button type="button" id="b-masuk" class="d-btn d-btn-utama sw-besar"><span data-ik="masuk" data-ukuran="22"></span> Absen masuk</button>
+                <button type="button" id="b-pulang" class="d-btn d-btn-utama sw-besar"><span data-ik="keluar" data-ukuran="22"></span> Absen pulang</button>
+                <div id="sw-lengkap" class="sw-selesai" hidden><span data-ik="centang" data-ukuran="28"></span><span><strong>Absensi hari ini lengkap</strong><span>Terima kasih, sampai jumpa besok.</span></span></div>
+                <p class="sw-petunjuk">Pastikan wajah dan papan nama instansi terlihat, serta kamera dan GPS aktif.</p>
+              </div>
+              <article class="d-kartu sw-lokasi"><span class="sw-lokasi-ik"><span data-ik="peta" data-ukuran="22"></span></span><span><strong id="sw-lok-nama"></strong><span id="sw-lok-titik"></span></span></article>
+            </div>
+          </section>
+          <section id="sw-profil" hidden>
+            <div class="d-hal-kepala"><h2>Profil</h2></div>
+            <div class="d-profil">
+              <section class="d-panel d-identitas"><span class="d-avatar" id="sw-p-avatar"></span><div><h3 id="sw-p-nama"></h3><p class="d-meta">Siswa PKL</p></div></section>
+              <section class="d-panel" id="sw-p-info"></section>
+              <button type="button" id="b-keluar" class="d-btn d-btn-bahaya"><span data-ik="keluar" data-ukuran="18"></span> Keluar</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <nav class="d-nav d-nav-bawah" aria-label="Menu utama"><a href="#beranda" data-hal="beranda"><span data-ik="rumah" data-ukuran="22"></span><span>Beranda</span></a><a href="#profil" data-hal="profil"><span data-ik="pengguna" data-ukuran="22"></span><span>Profil</span></a></nav>
+    </div>
   </section>
 
-  <section id="v-cam" hidden>
-    <h1 id="c-judul"></h1>
-    <div class="chip" id="c-tan"></div>
-    <p class="muted" id="c-hint"></p>
-    <div class="cam"><video id="video" autoplay playsinline muted></video><img id="prev" alt="Pratinjau foto" hidden></div>
-    <p class="muted" id="gps" style="margin-top:10px">Mencari lokasi…</p>
-    <div id="m-cam" class="msg" hidden></div>
-    <button id="shot" disabled>Ambil foto</button>
-    <button id="send" hidden>Kirim absen</button>
-    <button id="again" class="alt" hidden>Ulangi foto</button>
-    <button id="flip" class="alt">Ganti kamera depan/belakang</button>
-    <button id="cancel" class="ghost">Batal</button>
+  <section id="v-cam" class="dash sw" hidden>
+    <div class="sw-cam-isi">
+      <div class="sw-cam-atas"><h1 id="c-judul"></h1><button type="button" id="cancel" class="d-btn d-btn-garis">Batal</button></div>
+      <div class="sw-tantangan" id="c-tan"></div>
+      <p class="sw-hint" id="c-hint"></p>
+      <div class="sw-kamera"><video id="video" autoplay playsinline muted></video><img id="prev" alt="Pratinjau foto" hidden></div>
+      <p class="sw-gps" id="gps">Mencari lokasi…</p>
+      <div id="m-cam" class="msg" role="alert" hidden></div>
+    </div>
+    <div class="sw-bar">
+      <button type="button" id="shot" class="d-btn d-btn-utama sw-besar" disabled><span data-ik="kamera" data-ukuran="22"></span> Ambil foto</button>
+      <button type="button" id="send" class="d-btn d-btn-utama sw-besar" hidden><span data-ik="centang" data-ukuran="22"></span> Kirim absen</button>
+      <button type="button" id="again" class="d-btn d-btn-garis sw-besar" hidden>Ulangi foto</button>
+      <button type="button" id="flip" class="d-btn d-btn-garis"><span data-ik="ganti" data-ukuran="18"></span> Ganti kamera depan atau belakang</button>
+    </div>
   </section>
 </main>
 
@@ -92,13 +135,14 @@
 <div id="busy" hidden>Memproses…</div>
 
 <script src="js/config.js"></script>
-<script src="js/api.js?v=t4"></script>
-<script src="js/siswa.js?v=t4"></script>
-<script src="js/dash-data.js?v=t4"></script>
-<script src="js/dash-core.js?v=t4"></script>
-<script src="js/dash-rekap.js?v=t4"></script>
-<script src="js/dash-laporan.js?v=t4"></script>
-<script src="js/dash-profil.js?v=t4"></script>
-<script src="js/login.js?v=t4"></script>
+<script src="js/api.js?v=t5"></script>
+<script src="js/siswa.js?v=t5"></script>
+<script src="js/dash-data.js?v=t5"></script>
+<script src="js/dash-core.js?v=t5"></script>
+<script src="js/dash-rekap.js?v=t5"></script>
+<script src="js/dash-laporan.js?v=t5"></script>
+<script src="js/dash-profil.js?v=t5"></script>
+<script src="js/siswa-ui.js?v=t5"></script>
+<script src="js/login.js?v=t5"></script>
 </body>
 </html>

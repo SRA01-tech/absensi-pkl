@@ -1,0 +1,41 @@
+/* Dashboard siswa: gaya tambahan di atas dash.css (kelas .dash dipakai agar seragam dengan dashboard guru). */
+main{max-width:none;margin:0;padding:0}
+.sw .d-isi{max-width:680px}
+.sw-atas{align-items:center}
+.sw-salam p{font-size:.8125rem;color:var(--d-muted)}
+.sw-salam h1{font-size:1.25rem;line-height:1.3;font-weight:700}
+.sw .d-akun{min-height:44px}
+.sw-status{margin-bottom:0}
+.sw-judul{font-size:1rem;font-weight:700}
+.sw-blok-ik{display:inline-flex;align-items:center;gap:6px}
+.sw-aksi-utama{display:grid;gap:10px;margin:16px 0}
+.sw-besar{width:100%;min-height:56px;font-size:1.0625rem;border-radius:14px}
+.sw-petunjuk{margin-top:2px;text-align:center;font-size:.8125rem;color:var(--d-muted)}
+.sw-selesai{display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;background:var(--d-lengkap-bg);color:var(--d-lengkap)}
+.sw-selesai strong{display:block}.sw-selesai span span{font-size:.875rem}
+.sw-lokasi{display:flex;align-items:flex-start;gap:12px}
+.sw-lokasi-ik{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#EFF6FF;color:var(--d-primary)}
+.sw-lokasi strong{display:block}.sw-lokasi span span{font-size:.8125rem;color:var(--d-muted)}
+.sw-ulang{width:100%;margin-bottom:12px}
+.sw .msg{margin:0 0 12px;padding:12px 14px;border:1px solid #FCA5A5;border-radius:12px;background:#FEF2F2;color:#991B1B;font-size:.875rem;font-weight:600}
+.sw .msg.good{border-color:#86EFAC;background:var(--d-lengkap-bg);color:var(--d-lengkap)}
+.sw .msg.warn{border-color:#FDE68A;background:var(--d-masuk-bg);color:var(--d-masuk)}
+
+/* tampilan kamera */
+.sw-cam-isi{max-width:520px;margin:0 auto;padding:12px 16px calc(120px + env(safe-area-inset-bottom))}
+.sw-cam-atas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sw-cam-atas h1{font-size:1.25rem;font-weight:700}
+.sw-tantangan{display:inline-flex;padding:6px 14px;border-radius:999px;background:var(--d-masuk-bg);color:var(--d-masuk);font-size:.9375rem;font-weight:700}
+.sw-hint{margin:8px 0 12px;font-size:.875rem;color:var(--d-muted)}
+.sw-kamera{position:relative;height:0;padding-bottom:133.33%;overflow:hidden;border-radius:16px;background:#0F172A}   /* rasio 3:4 yang juga jalan di browser lama */
+.sw-kamera video,.sw-kamera img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:768px){.sw-kamera{max-width:420px;margin:0 auto}}
+.sw-gps{margin:10px 0 12px;font-size:.875rem;color:var(--d-muted)}
+.sw-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--d-surface);border-top:1px solid var(--d-border)}
+.sw-bar>*{width:100%;max-width:520px;margin:0 auto}
+
+/* indikator memproses (menggantikan teks polos) */
+#busy{flex-direction:column;gap:12px;background:rgba(15,23,42,.55)}
+#busy::before{content:"";width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sw-putar .8s linear infinite}
+@keyframes sw-putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#busy::before{animation:none}}
