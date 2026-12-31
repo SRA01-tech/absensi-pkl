@@ -11,11 +11,11 @@
     if (!m || /Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda, lalu coba lagi.';
     return m;
   }
+  mata.addEventListener('mousedown', e => e.preventDefault());   // kolom PIN tidak kehilangan fokus saat ikon ditekan
   mata.onclick = () => {
-    const tampil = pin.type === 'PIN';
-    pin.type = tampil ? 'text' : 'PIN';
-    mata.setAttribute('aria-pressed', tampil); mata.setAttribute('aria-label', tampil ? 'Sembunyikan PIN' : 'Tampilkan PIN');
-    mata.querySelector('.lg-mata-buka').hidden = tampil; mata.querySelector('.lg-mata-tutup').hidden = !tampil;
+    const tampil = pin.type === 'password';
+    pin.type = tampil ? 'text' : 'password';
+    mata.setAttribute('aria-pressed', tampil); mata.setAttribute('aria-label', tampil ? 'Sembunyikan PIN' : 'Tampilkan PIN');   // pergantian ikon diatur CSS lewat aria-pressed
     pin.focus();
   };
   form.onsubmit = e => {
@@ -26,7 +26,7 @@
     api('login', [nis.value, pin.value, dev()]).then(r => {
       sibuk(false);
       if (!r.ok) return note('login', pesan(r.msg));
-      tok = r.token; pin.value = ''; if (pin.type !== 'PIN') mata.onclick();
+      tok = r.token; pin.value = ''; if (pin.type !== 'password') mata.onclick();
       r.role === 'guru' ? Dash.mulai(r.nama, nis.value.trim()) : load();
     }).catch(x => { sibuk(false); note('login', pesan(x && x.message)); });
   };

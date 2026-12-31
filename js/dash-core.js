@@ -15,6 +15,7 @@ const Dash = (() => {
     laporan: '<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
     cetak: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 14h12v7H6z"/>',
     centang: '<path d="M5 12l5 5 9-10"/>', centang2: '<path d="M2 12l5 5 8-10"/><path d="M12 15l2 2 8-10"/>',
+    izin: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>', tambah: '<path d="M12 5v14M5 12h14"/>',
     gedung: '<rect x="4" y="3" width="12" height="18" rx="1"/><path d="M16 9h4v12h-4M8 7h4M8 11h4M8 15h4"/>'
   };
   const STATUS = {

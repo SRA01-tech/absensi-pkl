@@ -76,6 +76,7 @@
 .d-mini{align-self:flex-start;margin-top:2px;padding:0 8px;border-radius:999px;background:var(--d-masuk-bg);color:var(--d-masuk);font-size:.6875rem;font-weight:700}
 .d-ket{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.8125rem;font-weight:600;color:var(--d-anomali)}
 .d-ket li{display:flex;gap:6px;align-items:flex-start}.d-ket svg{flex:none;margin-top:2px}
+.d-izin-ket{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--d-izin-bg);color:var(--d-izin);font-size:.875rem;font-weight:600}
 .d-aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .d-aksi .d-btn{flex:1 1 auto;font-size:.875rem}
 .d-lagi{width:100%;margin-top:12px}
@@ -174,3 +175,13 @@
   .d-kal-kartu{break-after:page}.d-kal-kartu:last-child{break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* formulir izin */
+.d-form{display:grid;gap:12px}
+.d-form label{display:grid;gap:6px;font-size:.875rem;font-weight:600}
+.d-form .d-tab{margin:0;width:100%}.d-form .d-tab-b{flex:1}
+.d-form input[type=date]{width:100%}
+.d-form-baris{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.d-izin-pesan{margin:0;padding:10px 12px;border-radius:10px;background:#FEF2F2;color:#991B1B;font-size:.875rem;font-weight:600}
+.d-hasil ul{margin:6px 0 0;padding-left:18px;font-size:.875rem;color:var(--d-muted)}
+.d-hasil p{margin:0}

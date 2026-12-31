@@ -4,9 +4,10 @@
   const kets = a => a && a.ket ? a.ket.split('; ').filter(Boolean) : [];
   const rapi = k => k === TITIK ? 'Titik instansi belum ditetapkan' : k;
   // Tahap 1: tanpa data hari libur/izin, hari tanpa catatan ditampilkan netral ("Belum ada absensi"), bukan merah.
-  const status = s => s.masuk && s.pulang ? 'lengkap' : s.masuk ? 'masuk' : s.pulang ? 'anomali' : 'kosong';
+  let IZIN = {};   // izin/sakit pada tanggal yang ditampilkan: { nis: { jenis: 'I'|'S', ket } }
+  const status = s => s.masuk && s.pulang ? 'lengkap' : s.masuk ? 'masuk' : s.pulang ? 'anomali' : IZIN[s.nis] ? 'izin' : 'kosong';
   const periksa = s => status(s) === 'anomali' || [s.masuk, s.pulang].some(a => kets(a).some(k => !BIASA.includes(k)));
-  const UBIN = [['lengkap', 'Absensi lengkap', 'st-lengkap'], ['masuk', 'Masuk saja', 'st-masuk'], ['kosong', 'Belum ada absensi', 'st-tunggu'], ['periksa', 'Perlu diperiksa', 'st-anomali']];
+  const UBIN = [['lengkap', 'Absensi lengkap', 'st-lengkap'], ['masuk', 'Masuk saja', 'st-masuk'], ['kosong', 'Belum ada absensi', 'st-tunggu'], ['izin', 'Izin/Sakit', 'st-izin'], ['periksa', 'Perlu diperiksa', 'st-anomali']];
   const tombol = (cls, teks, ik) => { const b = el('button', 'd-btn ' + cls); b.type = 'button'; if (ik) b.append(Dash.ikon(ik, 18)); if (teks) b.append(document.createTextNode(teks)); return b; };
 
   function harian(wadah) {
@@ -36,9 +37,10 @@
       const my = ++S.seq;                      // jawaban lama diabaikan bila filter/tanggal berubah
       ubin.textContent = ''; info.textContent = ''; banner.hidden = lagi.hidden = true;
       daftar.textContent = ''; daftar.append(Dash.skeleton(4));
-      DashData.hari(S.tgl, paksa).then(d => {
+      const izinDay = DashData.izin(S.tgl, paksa).catch(e => { console.warn('izin tidak termuat', e && e.message); return { izin: {} }; });   // data pendukung: gagal tidak menghentikan rekap
+      Promise.all([DashData.hari(S.tgl, paksa), izinDay]).then(([d, iz]) => {
         if (my !== S.seq) return;
-        S.data = d; S.tgl = d.tgl; S.n = SIZE; inp.value = d.tgl;
+        IZIN = iz.izin || {}; S.data = d; S.tgl = d.tgl; S.n = SIZE; inp.value = d.tgl;
         tglTeks.textContent = Dash.fmt(d.tgl, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
         slot.textContent = ''; slot.append(Dash.selectInstansi(d.siswa, () => { S.n = SIZE; gambar(); }));
         gambar();
@@ -49,7 +51,9 @@
       const sub = subset(), cocok = s => !S.saring || (S.saring === 'periksa' ? periksa(s) : status(s) === S.saring);
       ubin.textContent = '';
       UBIN.forEach(([k, label, cls]) => {
-        const n = sub.filter(s => k === 'periksa' ? periksa(s) : status(s) === k).length, b = el('button', 'd-ubin ' + cls);
+        const n = sub.filter(s => k === 'periksa' ? periksa(s) : status(s) === k).length;
+        if (k === 'izin' && !n && S.saring !== 'izin') return;   // ubin Izin/Sakit hanya muncul bila ada
+        const b = el('button', 'd-ubin ' + cls);
         b.type = 'button'; b.setAttribute('aria-pressed', S.saring === k);
         b.append(el('span', 'd-ubin-angka', String(n)), el('span', 'd-ubin-label', label));
         b.onclick = () => { S.saring = S.saring === k ? '' : k; S.n = SIZE; gambar(); };
@@ -57,7 +61,7 @@
       });
       banner.textContent = 'Belum ada data absensi pada tanggal ini.';
       banner.hidden = !(S.data.siswa.length && S.data.siswa.every(s => !s.masuk && !s.pulang));
-      const urut = s => periksa(s) ? 0 : { kosong: 1, masuk: 2, lengkap: 3 }[status(s)];
+      const urut = s => periksa(s) ? 0 : { kosong: 1, masuk: 2, izin: 3, lengkap: 4 }[status(s)];
       const tampil = sub.filter(cocok).sort((a, b) => urut(a) - urut(b) || String(a.nama).localeCompare(String(b.nama), 'id'));
       info.textContent = tampil.length ? 'Menampilkan ' + Math.min(S.n, tampil.length) + ' dari ' + tampil.length + ' siswa' : '';
       daftar.textContent = '';
@@ -79,10 +83,16 @@
       const st = status(s), c = el('article', 'd-kartu ' + Dash.STATUS[st].cls), kepalaK = el('div', 'd-kartu-kepala'), kiri = el('div');
       const meta = el('p', 'd-meta'); meta.append(el('span', '', 'NIS ' + s.nis)); if (s.kelas) meta.append(el('span', '', s.kelas));
       kiri.append(el('h3', 'd-nama', s.nama), meta);
-      kepalaK.append(kiri, el('span', 'd-lencana ' + Dash.STATUS[st].cls, Dash.STATUS[st].label));
+      const iz = IZIN[s.nis], label = st === 'izin' ? (iz.jenis === 'S' ? 'Sakit' : 'Izin') : Dash.STATUS[st].label;
+      kepalaK.append(kiri, el('span', 'd-lencana ' + Dash.STATUS[st].cls, label));
       const ins = el('p', 'd-meta d-ins'); ins.append(Dash.ikon('gedung', 16), el('span', '', s.instansi));
+      c.append(kepalaK, ins);
+      if (st === 'izin') {                       // izin/sakit: keterangan saja, tanpa blok jam dan tombol foto
+        c.append(el('p', 'd-izin-ket', label + (iz.ket ? ': ' + iz.ket : '')));
+        return c;
+      }
       const tahap = el('div', 'd-tahap'); tahap.append(blok(s.masuk, 'Masuk'), blok(s.pulang, 'Pulang'));
-      c.append(kepalaK, ins, tahap);
+      c.append(tahap);
       const fl = []; if (st === 'anomali') fl.push('Ada absen pulang tanpa absen masuk.');
       [['Masuk', s.masuk], ['Pulang', s.pulang]].forEach(([l, a]) => kets(a).filter(k => !BIASA.includes(k)).forEach(k => fl.push(l + ': ' + rapi(k))));
       if (fl.length) { const u = el('ul', 'd-ket'); fl.forEach(t => { const li = el('li'); li.append(Dash.ikon('waspada', 16), el('span', '', t)); u.append(li); }); c.append(u); }

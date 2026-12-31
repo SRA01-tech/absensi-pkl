@@ -22,6 +22,9 @@
 .lg input:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
 .lg input#pin{padding-right:50px}
 .lg button.lg-mata{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:40px;margin:0;border:0;border-radius:10px;background:none;color:#64748B;cursor:pointer}
+.lg button.lg-mata .lg-mata-tutup{display:none}
+.lg button.lg-mata[aria-pressed=true] .lg-mata-buka{display:none}
+.lg button.lg-mata[aria-pressed=true] .lg-mata-tutup{display:block}
 .lg button.lg-mata:hover{background:#F1F5F9}.lg button.lg-mata:focus-visible{outline:2px solid var(--p)}
 .lg button.lg-masuk{width:100%;height:48px;margin:20px 0 0;border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:background .15s,transform .05s}
 .lg button.lg-masuk:hover{background:var(--ph)}.lg button.lg-masuk:active{transform:translateY(1px)}
