@@ -28,5 +28,9 @@ const DashData = (() => {
   const daftarIzin = bulan => panggil('daftarIzin', [tok, bulan || '']);
   const catatIzin = o => panggil('catatIzin', [tok, o.nis, o.jenis, o.dari, o.sampai, o.ket]).then(r => { segarkan(); return r; });
   const batalIzin = (nis, tgl) => panggil('batalkanIzin', [tok, nis, tgl]).then(r => { segarkan(); return r; });
-  return { hari, foto, setTitik, segarkan, izin, daftarIzin, catatIzin, batalIzin, mingguan: (s, p) => laporan('laporanMingguan', s, p), bulanan: (b, p) => laporan('laporanBulanan', b, p) };
+  // Pengaturan hari libur (menulis ke tab Libur lewat server); cache dibersihkan agar semua tampilan memuat data baru.
+  const daftarLibur = bulan => panggil('daftarLibur', [tok, bulan || '']);
+  const tambahLibur = o => panggil('tambahLibur', [tok, o.dari, o.sampai, o.ket, o.instansi || '']).then(r => { segarkan(); return r; });
+  const hapusLibur = (tgl, instansi) => panggil('hapusLibur', [tok, tgl, instansi || '']).then(r => { segarkan(); return r; });
+  return { hari, foto, setTitik, segarkan, izin, daftarIzin, catatIzin, batalIzin, daftarLibur, tambahLibur, hapusLibur, mingguan: (s, p) => laporan('laporanMingguan', s, p), bulanan: (b, p) => laporan('laporanBulanan', b, p) };
 })();
